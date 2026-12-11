@@ -4,71 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فتح إعدادات الأندرويد</title>
-<meta name="claude:search" content="A simple Arabic right-to-left page with a column of large buttons for a car head unit. Each button opens a hidden Android system settings screen using an intent URL, such as developer options, USB debugging, the main Settings app, about device, and install-unknown-apps. Used to unlock settings on a locked car Android screen.">
+<meta name="claude:search" content="An Arabic right-to-left diagnostic page for a locked car Android head unit. A test button confirms JavaScript runs, then a column of buttons each try several intent-URL formats to open hidden Android settings screens (developer options, main settings, about device, install unknown apps). Shows on-screen feedback of what was attempted.">
 <style>
-:root{--bg:#0f1115;--card:#1b1f27;--accent:#2d6cdf;--accent2:#1f9d55;--text:#f2f4f8;--muted:#9aa4b2;--border:#2a303b}
+:root{--bg:#0f1115;--card:#1b1f27;--accent:#2d6cdf;--accent2:#1f9d55;--warn:#d9822b;--text:#f2f4f8;--muted:#9aa4b2;--border:#2a303b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px;line-height:1.5}
 h1{font-size:20px;margin:0 0 4px}
-p.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-.btn{display:block;width:100%;text-align:right;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer}
+p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.btn{display:block;width:100%;text-align:right;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:15px 18px;margin:0 0 11px;font-size:17px;font-weight:600;cursor:pointer}
 .btn small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
+.btn.test{border-color:var(--warn);background:#2a1f12}
 .btn.primary{border-color:var(--accent);background:#162138}
 .btn.green{border-color:var(--accent2);background:#13241b}
-.note{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--border);padding-top:14px}
+#log{background:#000;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;color:#7CFC00;min-height:40px;margin:14px 0;word-break:break-all;white-space:pre-wrap}
 </style>
 </head>
 <body>
-<h1>فتح إعدادات الأندرويد المخفية</h1>
-<p class="sub">اضغط الأزرار من فوق لتحت. أول زر يفتح شاشة إعدادات، وقف عنده وصوّره.</p>
+<h1>فتح إعدادات الأندرويد</h1>
+<p class="sub">ابدأ بالزر البرتقالي للاختبار، بعدها جرّب الباقي من فوق لتحت.</p>
 
-<a class="btn primary" href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end">
-وضع المطوّر (Developer options)
-<small>الأهم — منه نفعّل USB Debugging</small>
-</a>
+<button class="btn test" data-test="1">
+زر الاختبار
+<small>اضغطه أول — لو طلعت رسالة، الصفحة شغّالة</small>
+</button>
 
-<a class="btn primary" href="intent:#Intent;action=android.settings.SETTINGS;end">
-كل إعدادات الأندرويد (Settings)
-<small>الإعدادات الأصلية الكاملة</small>
-</a>
+<div id="log">السجل: اضغط زر الاختبار…</div>
 
-<a class="btn" href="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end">
+<button class="btn primary" data-url="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end">
+وضع المطوّر — صيغة ١
+</button>
+<button class="btn primary" data-url="intent://settings/#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;launchFlags=0x10000000;end">
+وضع المطوّر — صيغة ٢
+</button>
+<button class="btn primary" data-url="intent:#Intent;action=android.settings.SETTINGS;package=com.android.settings;end">
+كل الإعدادات — صيغة ٣
+</button>
+<button class="btn primary" data-url="intent:#Intent;action=android.settings.SETTINGS;end">
+كل الإعدادات — صيغة ٤
+</button>
+<button class="btn" data-url="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end">
 معلومات الجهاز (About)
-<small>فيها Build number للضغط 7 مرات</small>
-</a>
-
-<a class="btn green" href="intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end">
-السماح بتثبيت تطبيقات غير معروفة
-<small>عشان نثبّت APK من فلاش</small>
-</a>
-
-<a class="btn" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">
+</button>
+<button class="btn green" data-url="intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end">
+السماح بتطبيقات غير معروفة
+</button>
+<button class="btn" data-url="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">
 إدارة التطبيقات (Apps)
-</a>
-
-<a class="btn" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">
-إعدادات الواي فاي (Wi-Fi)
-</a>
-
-<a class="btn" href="intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end">
-الخصوصية (Privacy)
-</a>
-
-<a class="btn" href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end">
-العرض (Display)
-</a>
-
-<p class="note">
-لو زر ما فتح شيء، انتقل للي تحته. أي شاشة إعدادات تطلع، صوّرها وأرسلها قبل ما تغيّر فيها شيء.
-</p>
+</button>
+<button class="btn" data-url="market://details?id=de.szalkowski.activitylauncher">
+فتح المتجر على تطبيق Activity Launcher
+</button>
 
 <script>
-// بعض المتصفحات تتجاهل الرابط من <a>، فنجبر الفتح عند الضغط
-document.querySelectorAll('a.btn').forEach(function(a){
-  a.addEventListener('click', function(e){
-    var url = a.getAttribute('href');
-    try { window.location.href = url; } catch(err){}
+var log = document.getElementById('log');
+function show(t){ log.textContent = t; }
+document.querySelectorAll('.btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(b.dataset.test){
+      try{ alert('الصفحة شغّالة ✓'); }catch(e){}
+      show('زر الاختبار اشتغل ✓ — جرّب أزرار الإعدادات الحين.');
+      return;
+    }
+    var url = b.dataset.url;
+    show('جاري المحاولة:\n' + url);
+    try{ window.location.href = url; }
+    catch(e){ show('فشل:\n' + e.message); }
   });
 });
 </script>
