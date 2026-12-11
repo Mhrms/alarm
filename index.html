@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فتح إعدادات الأندرويد</title>
+<meta name="claude:search" content="A simple Arabic right-to-left page with a column of large buttons for a car head unit. Each button opens a hidden Android system settings screen using an intent URL, such as developer options, USB debugging, the main Settings app, about device, and install-unknown-apps. Used to unlock settings on a locked car Android screen.">
+<style>
+:root{--bg:#0f1115;--card:#1b1f27;--accent:#2d6cdf;--accent2:#1f9d55;--text:#f2f4f8;--muted:#9aa4b2;--border:#2a303b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px;line-height:1.5}
+h1{font-size:20px;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.btn{display:block;width:100%;text-align:right;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
+.btn.primary{border-color:var(--accent);background:#162138}
+.btn.green{border-color:var(--accent2);background:#13241b}
+.note{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<h1>فتح إعدادات الأندرويد المخفية</h1>
+<p class="sub">اضغط الأزرار من فوق لتحت. أول زر يفتح شاشة إعدادات، وقف عنده وصوّره.</p>
+
+<a class="btn primary" href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end">
+وضع المطوّر (Developer options)
+<small>الأهم — منه نفعّل USB Debugging</small>
+</a>
+
+<a class="btn primary" href="intent:#Intent;action=android.settings.SETTINGS;end">
+كل إعدادات الأندرويد (Settings)
+<small>الإعدادات الأصلية الكاملة</small>
+</a>
+
+<a class="btn" href="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end">
+معلومات الجهاز (About)
+<small>فيها Build number للضغط 7 مرات</small>
+</a>
+
+<a class="btn green" href="intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end">
+السماح بتثبيت تطبيقات غير معروفة
+<small>عشان نثبّت APK من فلاش</small>
+</a>
+
+<a class="btn" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">
+إدارة التطبيقات (Apps)
+</a>
+
+<a class="btn" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">
+إعدادات الواي فاي (Wi-Fi)
+</a>
+
+<a class="btn" href="intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end">
+الخصوصية (Privacy)
+</a>
+
+<a class="btn" href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end">
+العرض (Display)
+</a>
+
+<p class="note">
+لو زر ما فتح شيء، انتقل للي تحته. أي شاشة إعدادات تطلع، صوّرها وأرسلها قبل ما تغيّر فيها شيء.
+</p>
+
+<script>
+// بعض المتصفحات تتجاهل الرابط من <a>، فنجبر الفتح عند الضغط
+document.querySelectorAll('a.btn').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var url = a.getAttribute('href');
+    try { window.location.href = url; } catch(err){}
+  });
+});
+</script>
+</body>
+</html>
